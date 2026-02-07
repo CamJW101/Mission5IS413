@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Lesson Calculator";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h2 class="mb-0">Guitar Lesson Calculator</h2>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted text-center mb-4">
+                    Find out how much it would cost for me to tutor you on guitar!
+                </p>
+
+                <!-- Number of Hours -->
+                <div class="mb-3">
+                    <label for="hours" class="form-label fw-bold">Number of Hours Needed</label>
+                    <input type="number" class="form-control" id="hours" placeholder="Enter number of hours" min="1" step="1" />
+                    <div id="hoursError" class="text-danger mt-1" style="display:none;">
+                        Please enter a positive number of hours.
+                    </div>
+                </div>
+
+                <!-- Hourly Rate (non-editable) -->
+                <div class="mb-3">
+                    <label for="rate" class="form-label fw-bold">Hourly Rate ($)</label>
+                    <input type="text" class="form-control" id="rate" value="35.00" readonly />
+                </div>
+
+                <!-- Calculate Button -->
+                <div class="d-grid mb-3">
+                    <button id="calculateBtn" class="btn btn-primary btn-lg">Calculate Total</button>
+                </div>
+
+                <!-- Total Output -->
+                <div class="mb-3">
+                    <label for="total" class="form-label fw-bold">Total Cost ($)</label>
+                    <input type="text" class="form-control form-control-lg text-center fw-bold" id="total" readonly placeholder="$0.00" />
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                &larr; Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/calculator.js" asp-append-version="true"></script>
+}
